@@ -10,13 +10,18 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: devkitpro/devkitppc:latest
+      env:
+        DEVKITPRO: /opt/devkitpro
+        DEVKITPPC: /opt/devkitpro/devkitPPC
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Compile NetworkSwitcher.wuhb
-        run: make
+        run: |
+          export PATH="/opt/devkitpro/tools/bin:/opt/devkitpro/devkitPPC/bin:$PATH"
+          make
 
       - name: Upload NetworkSwitcher.wuhb
         uses: actions/upload-artifact@v4
