@@ -18,6 +18,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Install WUT (Wii U Toolchain)
+        run: dkp-pacman -Syu wut --noconfirm
+
       - name: Compile NetworkSwitcher.wuhb
         run: |
           export PATH="/opt/devkitpro/tools/bin:/opt/devkitpro/devkitPPC/bin:$PATH"
