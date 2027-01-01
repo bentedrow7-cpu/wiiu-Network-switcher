@@ -2,8 +2,6 @@
 #include <whb/proc.h>
 #include <whb/log.h>
 #include <whb/log_console.h>
-#include <coreinit/thread.h>
-#include <coreinit/time.h>
 
 int main(int argc, char** argv) {
     (void)argc;
@@ -12,16 +10,17 @@ int main(int argc, char** argv) {
     WHBProcInit();
     WHBLogConsoleInit();
 
-    WHBLogPrint("================================");
+    WHBLogPrint("==============================");
     WHBLogPrint("       NETWORK SWITCHER");
-    WHBLogPrint("================================");
+    WHBLogPrint("==============================");
     WHBLogPrint("A - Nintendo Network");
     WHBLogPrint("X - Pretendo");
     WHBLogPrint("B - Samtendo");
     WHBLogPrint("Y - Custom Network");
     WHBLogPrint("HOME - Exit");
-    WHBLogPrint("--------------------------------");
-    WHBLogPrint("Waiting for GamePad input...");
+    WHBLogPrint("==============================");
+
+    WHBLogConsoleDraw();
 
     VPADStatus status = {};
     VPADReadError error;
@@ -45,8 +44,9 @@ int main(int argc, char** argv) {
         }
 
         WHBLogConsoleDraw();
-        OSSleepTicks(OSMillisecondsToTicks(16));
     }
+
+    WHBLogPrint("Closing NetworkSwitcher");
 
     WHBLogConsoleFree();
     WHBProcShutdown();
