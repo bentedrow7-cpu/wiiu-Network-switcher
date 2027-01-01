@@ -5,20 +5,31 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: devkitpro/devkitppc:20261102
+      image: ghcr.io/wiiu-env/devkitppc:20260225
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Compile NetworkSwitcher.wuhb
+      - name: Check Wii U tools
+        run: |
+          echo "Checking development tools..."
+          test -f "$DEVKITPRO/wut/share/wut_rules"
+
+      - name: Build NetworkSwitcher
         run: make
 
-      - name: Upload NetworkSwitcher.wuhb
+      - name: Check output
+        run: test -f NetworkSwitcher.wuhb
+
+      - name: Upload app
         uses: actions/upload-artifact@v4
         with:
           name: NetworkSwitcher-wiiu
