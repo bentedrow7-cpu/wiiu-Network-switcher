@@ -12,9 +12,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-  image: devkitpro/devkitppc:20261102
-
-    steps:
+image: devkitpro/devkitppc:20261102
       - name: Checkout code
         uses: actions/checkout@v4
 
