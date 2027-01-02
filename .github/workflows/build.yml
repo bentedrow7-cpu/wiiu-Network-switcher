@@ -22,9 +22,15 @@ jobs:
         run: |
           echo "Checking development tools..."
           test -f "$DEVKITPRO/wut/share/wut_rules"
+      - name: Install Wii U development files
+        run: |
+          dkp-pacman -Syu --needed --noconfirm wiiu-dev
+          test -f "$DEVKITPRO/wut/include/vpad/input.h"
 
       - name: Build NetworkSwitcher
         run: make
+      - 
+        
 
       - name: Check output
         run: test -f NetworkSwitcher.wuhb
