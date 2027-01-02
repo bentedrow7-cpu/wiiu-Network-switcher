@@ -12,7 +12,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/wiiu-env/devkitppc:20260225
+  image: devkitpro/devkitppc:20261102
 
     steps:
       - name: Checkout code
