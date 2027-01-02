@@ -2,7 +2,8 @@ name: Build Wii U App
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -10,31 +11,34 @@ permissions:
 
 jobs:
   build:
+    name: Build NetworkSwitcher
     runs-on: ubuntu-latest
+
     container:
-image: devkitpro/devkitppc:20261102
-      - name: Checkout code
+      image: devkitpro/devkitppc:20261102
+
+    steps:
+      - name: Get project files
         uses: actions/checkout@v4
 
-      - name: Check Wii U tools
+      - name: Check Wii U development tools
         run: |
-          echo "Checking development tools..."
+          echo "Checking DEVKITPRO..."
+          echo "$DEVKITPRO"
           test -f "$DEVKITPRO/wut/share/wut_rules"
-      - name: Install Wii U development files
-        run: |
-          dkp-pacman -Syu --needed --noconfirm wiiu-dev
           test -f "$DEVKITPRO/wut/include/vpad/input.h"
+          echo "Wii U tools found!"
 
       - name: Build NetworkSwitcher
         run: make
-      - 
-        
 
-      - name: Check output
-        run: test -f NetworkSwitcher.wuhb
+      - name: Check finished app
+        run: |
+          test -f NetworkSwitcher.wuhb
+          ls -lh NetworkSwitcher.wuhb
 
-      - name: Upload app
+      - name: Upload finished app
         uses: actions/upload-artifact@v4
         with:
-          name: NetworkSwitcher-wiiu
+          name: NetworkSwitcher-WiiU
           path: NetworkSwitcher.wuhb
